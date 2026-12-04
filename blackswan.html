@@ -51,6 +51,16 @@ main{position:relative;isolation:isolate;overflow:hidden}main::before{content:""
 #profile .compare figure .zoom:hover img{transform:none;scale:1}
 #profile .compare figure .label{min-height:1.6em}
 @media(max-width:750px){.bs-story-last{margin-top:0!important}.bs-story-editorial .bs-story-image{align-self:start}}
+</style><style>
+/* Scroll-linked editorial depth across all sections; keep artwork pairs aligned. */
+@media(prefers-reduced-motion:no-preference){
+ .bs-scroll-layer{position:relative;translate:0 var(--bs-scroll-y,0px);will-change:translate}
+ .bs-scroll-layer.jh-enter.jh-pending{translate:0 calc(26px + var(--bs-scroll-y,0px))}
+ .bs-scroll-layer.jh-enter.jh-seen{translate:0 var(--bs-scroll-y,0px)}
+ .bs-scroll-layer.jh-enter{transition:opacity .7s ease,translate .22s ease-out}
+ .bs-story-image,.bs-story-first,.bs-story-last{translate:none!important;transform:none!important;animation:none!important}
+ .bs-story-editorial .zoom:hover img{scale:1}
+}
 </style></head><body>
 <nav><a class="logo" href="index.html">JH.</a><div><a href="#profile">PROFILE</a><a href="#offers">OFFERS</a><a href="#training">TRAINING</a><a href="index.html#work">← PORTFOLIO</a></div></nav>
 <header class="hero"><div class="palm-edge palm-left brand-decor jh-parallax" data-depth="1" aria-hidden="true"></div><div class="palm-edge palm-right brand-decor jh-parallax" data-depth="-.8" aria-hidden="true"></div><div><div class="eyebrow">02 / Selected work · Beauty & education</div><h1>BlackSwan<em>Academy.</em></h1><p>Client-led graphic design and a focused visual refresh for a beauty training brand.</p></div><div class="hero-art"><img src="bs-henna-1.webp" alt="Powder henna training introduction"><img src="bs-offer-after.webp" alt="Redesigned general beauty academy offer"><img src="bs-henna-3.webp" alt="Powder henna training price design"></div></header>
@@ -68,4 +78,21 @@ main{position:relative;isolation:isolate;overflow:hidden}main::before{content:""
  if('IntersectionObserver'in window){const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('jh-pending');e.target.classList.add('jh-seen');obs.unobserve(e.target)}}),{threshold:.035,rootMargin:'0px 0px 25px 0px'});targets.forEach((el,i)=>{el.classList.add('jh-enter');if(el.getBoundingClientRect().top>innerHeight){el.classList.add('jh-pending');el.style.setProperty('--jh-delay',((i%3)*55)+'ms');obs.observe(el)}})}
  const layers=[...document.querySelectorAll('.brand-decor')];let raf=0;function update(){raf=0;layers.forEach(el=>{const r=el.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const d=Math.max(-65,Math.min(65,(innerHeight*.5-r.top-r.height*.5)*.11));el.style.setProperty('--jh-drift',(d*Number(el.dataset.depth||1))+'px')}})}addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(update)},{passive:true});addEventListener('resize',()=>{if(!raf)raf=requestAnimationFrame(update)});update();
 })();
-</script><script>(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(max-width: 750px)').matches)return;const root=document.querySelector('.bs-continuum'),art=[...document.querySelectorAll('.bs-story-image')];let queued=false;function update(){queued=false;const r=root.getBoundingClientRect();for(const el of root.querySelectorAll('.bs-palm')){const b=el.getBoundingClientRect();const d=Math.max(-36,Math.min(36,(innerHeight/2-b.top-b.height/2)*.055));el.style.setProperty('--jh-drift',d*Number(el.dataset.depth||1)+'px')}}function queue(){if(!queued){queued=true;requestAnimationFrame(update)}}addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);queue()})();</script></body></html>
+</script><script>(()=>{const reduced=matchMedia('(prefers-reduced-motion: reduce)');if(reduced.matches)return;const mobile=matchMedia('(max-width: 750px)');const specs=[
+ ['.hero > div:not(.brand-decor):not(.hero-art)',.065,24],
+ ['.hero-art',-.06,25],
+ ['.intro > div:first-child',.05,15],
+ ['.intro > div:last-child',-.032,10],
+ ['main > section[aria-label="Project overview"] > .eyebrow',.06,15],
+ ['.case-summary',-.035,12],
+ ['#profile h2',.055,18],
+ ['#profile .compare',-.035,12],
+ ['#profile .highlights',.045,16],
+ ['#offers h2',.055,18],
+ ['#offers .pair',-.035,12],
+ ['#training h2',.055,18],
+ ['#training .collection',-.045,15],
+ ['#story-templates h2',.055,18],
+ ['#story-templates .story-intro',-.025,8],
+ ['#story-templates .bs-story-narrative',.035,10]
+];const layers=specs.flatMap(([sel,rate,cap])=>[...document.querySelectorAll(sel)].map(el=>{el.classList.add('bs-scroll-layer');return {el,rate,cap}}));let frame=0;function update(){frame=0;const vh=innerHeight;const factor=mobile.matches?.38:1;layers.forEach(({el,rate,cap})=>{const prev=parseFloat(el.style.getPropertyValue('--bs-scroll-y'))||0;const b=el.getBoundingClientRect();const center=b.top+b.height/2-prev;const d=Math.max(-cap,Math.min(cap,(vh/2-center)*rate))*factor;el.style.setProperty('--bs-scroll-y',d.toFixed(2)+'px')});document.querySelectorAll('.bs-continuum .bs-palm').forEach(el=>{const prev=parseFloat(el.style.getPropertyValue('--jh-drift'))||0;const b=el.getBoundingClientRect();const d=Math.max(-42,Math.min(42,(vh/2-b.top-b.height/2+prev)*.075));el.style.setProperty('--jh-drift',d*Number(el.dataset.depth||1)+'px')})}function queue(){if(!frame)frame=requestAnimationFrame(update)}addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);queue()})();</script></body></html>
