@@ -1,0 +1,7 @@
+/* Shared cross-document navigation transitions; unsupported browsers navigate normally. */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:jh-page-out .24s ease-in both}
+::view-transition-new(root){animation:jh-page-in .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes jh-page-out{to{opacity:0;transform:translateY(-16px) scale(.99)}}
+@keyframes jh-page-in{from{opacity:0;transform:translateY(25px) scale(1.015)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none!important}}
